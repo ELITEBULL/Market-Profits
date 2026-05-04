@@ -1,0 +1,164 @@
+index.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Insights</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family: 'Poppins', sans-serif; background:#0f172a; color:#e2e8f0; }
+
+    header {
+      background:#020617;
+      padding:20px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      border-bottom:1px solid #1e293b;
+    }
+
+    header h1 { color:#38bdf8; }
+
+    nav a {
+      margin-left:20px;
+      text-decoration:none;
+      color:#cbd5f5;
+      font-weight:500;
+    }
+
+    nav a:hover { color:#38bdf8; }
+
+    .hero {
+      padding:60px 20px;
+      text-align:center;
+    }
+
+    .hero h2 { font-size:2.5rem; color:#38bdf8; }
+    .hero p { margin-top:10px; color:#94a3b8; }
+
+    .container { padding:30px; max-width:1000px; margin:auto; }
+
+    .card {
+      background:#020617;
+      padding:20px;
+      border-radius:12px;
+      margin-bottom:20px;
+      box-shadow:0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .card h3 { color:#38bdf8; margin-bottom:10px; }
+
+    textarea, input {
+      width:100%;
+      padding:10px;
+      margin:10px 0;
+      border-radius:8px;
+      border:none;
+    }
+
+    button {
+      padding:10px 20px;
+      border:none;
+      background:#38bdf8;
+      color:#020617;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+
+    button:hover { background:#0ea5e9; }
+
+    footer {
+      text-align:center;
+      padding:15px;
+      background:#020617;
+      margin-top:20px;
+      border-top:1px solid #1e293b;
+    }
+
+    .admin-panel { display:none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Market Insights</h1>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#views">My Views</a>
+    <a href="#admin">Admin</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h2>Stock Market Analysis & Insights</h2>
+  <p>Follow my personal views and strategies on the market</p>
+</section>
+
+<div class="container" id="views">
+  <h2>My Market Views</h2>
+  <div id="posts"></div>
+</div>
+
+<div class="container admin-panel" id="admin">
+  <h2>Admin Panel (Only You)</h2>
+  <input type="password" id="password" placeholder="Enter Admin Password">
+  <button onclick="login()">Login</button>
+
+  <div id="editor" style="display:none;">
+    <input type="text" id="title" placeholder="Post Title">
+    <textarea id="content" placeholder="Write your market view..."></textarea>
+    <button onclick="addPost()">Publish</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Market Insights | Built by You</p>
+</footer>
+
+<script>
+  const ADMIN_PASSWORD = "1234"; // change this
+
+  function login() {
+    const pass = document.getElementById('password').value;
+    if(pass === ADMIN_PASSWORD) {
+      document.getElementById('editor').style.display = 'block';
+      alert('Logged in successfully');
+    } else {
+      alert('Wrong password');
+    }
+  }
+
+  function addPost() {
+    const title = document.getElementById('title').value;
+    const content = document.getElementById('content').value;
+
+    let posts = JSON.parse(localStorage.getItem('posts')) || [];
+    posts.unshift({title, content});
+    localStorage.setItem('posts', JSON.stringify(posts));
+
+    displayPosts();
+  }
+
+  function displayPosts() {
+    let posts = JSON.parse(localStorage.getItem('posts')) || [];
+    const container = document.getElementById('posts');
+    container.innerHTML = '';
+
+    posts.forEach(post => {
+      container.innerHTML += `
+        <div class="card">
+          <h3>${post.title}</h3>
+          <p>${post.content}</p>
+        </div>
+      `;
+    });
+  }
+
+  displayPosts();
+</script>
+
+</body>
+</html>
